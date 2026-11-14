@@ -1,0 +1,5 @@
+ALTER TABLE ingredients
+ADD COLUMN stockkg FLOAT NOT NULL DEFAULT 0;
+
+ALTER TABLE ingredients
+ADD COLUMN reorderlevelkg FLOAT NOT NULL DEFAULT 0;
