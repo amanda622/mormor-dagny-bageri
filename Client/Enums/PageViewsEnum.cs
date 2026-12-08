@@ -6,6 +6,5 @@ public enum PageViewsEnum
     Products,
     AddProduct,
     EditProduct,
-    Customers,
     SalesOrder
 }
