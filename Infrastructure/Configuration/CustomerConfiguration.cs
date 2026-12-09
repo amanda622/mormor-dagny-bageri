@@ -38,11 +38,6 @@ public class CustomerConfiguration : IEntityTypeConfiguration<Customer>
             .HasMaxLength(15)
             .IsUnicode(false);
 
-        builder.HasMany(o => o.SalesOrders)
-            .WithOne(c => c.Customer)
-            .HasForeignKey(f => f.CustomerId)
-            .IsRequired();
-
         builder
             .HasMany(a => a.Addresses)
             .WithMany(c => c.Customers)
