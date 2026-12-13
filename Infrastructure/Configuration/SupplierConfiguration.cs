@@ -16,6 +16,24 @@ public class SupplierConfiguration : IEntityTypeConfiguration<Supplier>
                         .IsUnicode(false)
                         .IsRequired();
 
+                builder.Property(p => p.ContactPerson)
+                        .HasColumnName("contactperson")
+                        .HasMaxLength(80)
+                        .IsUnicode(false)
+                        .IsRequired();
+
+                builder.Property(p => p.Email)
+                        .HasColumnName("email")
+                        .HasMaxLength(128)
+                        .IsUnicode(false)
+                        .IsRequired();
+
+                builder.Property(p => p.Phone)
+                        .HasColumnName("phone")
+                        .HasMaxLength(15)
+                        .IsUnicode(false)
+                        .IsRequired();
+
                 builder.Property(p => p.Id)
                         .HasColumnName("id");
 
