@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
-public class GenericRepository<T>(RunStoreDbContext context) : IGenericRepository<T> where T : BaseEntity
+public class GenericRepository<T>(BakeryDbContext context) : IGenericRepository<T> where T : BaseEntity
 {
     public void Add(T entity)
     {

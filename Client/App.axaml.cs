@@ -37,7 +37,7 @@ public partial class App : Application
         var connectionString = builder.Configuration.GetConnectionString("pgsql");
 
         // 4. Lägg till vårt RunStoreDbContext som en singleton
-        collection.AddDbContext<RunStoreDbContext>(options =>
+        collection.AddDbContext<BakeryDbContext>(options =>
         {
             options.UseNpgsql(connectionString);
             options.LogTo(Console.WriteLine, LogLevel.Information);

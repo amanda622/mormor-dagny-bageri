@@ -6,7 +6,7 @@ namespace Infrastructure.Data;
 
 public class SeedData
 {
-    public static void AddData(RunStoreDbContext context)
+    public static void AddData(BakeryDbContext context)
     {
         var jsonOptions = new JsonSerializerOptions()
         {

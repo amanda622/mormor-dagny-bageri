@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Data;
 
-public class RunStoreDbContext(DbContextOptions options) : DbContext(options)
+public class BakeryDbContext(DbContextOptions options) : DbContext(options)
 {
     public DbSet<Ingredient> Ingredients { get; set; }
     public DbSet<Supplier> Suppliers { get; set; }

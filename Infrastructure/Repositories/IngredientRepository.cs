@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
-public class IngredientRepository(RunStoreDbContext context) : IIngredientRepository
+public class IngredientRepository(BakeryDbContext context) : IIngredientRepository
 {
     public async Task<Ingredient?> FindByIdAsync(int id)
     {

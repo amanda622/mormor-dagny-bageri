@@ -8,18 +8,18 @@ using Microsoft.Extensions.Hosting;
 
 namespace Client.Factories;
 
-public class DatabaseDesignTimeFactory : IDesignTimeDbContextFactory<RunStoreDbContext>
+public class DatabaseDesignTimeFactory : IDesignTimeDbContextFactory<BakeryDbContext>
 {
-    public RunStoreDbContext CreateDbContext(string[] args)
+    public BakeryDbContext CreateDbContext(string[] args)
     {
         var host = Host.CreateApplicationBuilder();
         host.Configuration.AddUserSecrets(Assembly.GetExecutingAssembly());
 
         var connectionString = host.Configuration.GetConnectionString("pgsql");
 
-        var builder = new DbContextOptionsBuilder<RunStoreDbContext>();
+        var builder = new DbContextOptionsBuilder<BakeryDbContext>();
         builder.UseNpgsql(connectionString);
 
-        return new RunStoreDbContext(builder.Options);
+        return new BakeryDbContext(builder.Options);
     }
 }
