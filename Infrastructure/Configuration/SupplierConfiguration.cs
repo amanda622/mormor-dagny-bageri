@@ -43,8 +43,7 @@ public class SupplierConfiguration : IEntityTypeConfiguration<Supplier>
                     .HasMany(c => c.Ingredients)
                     .WithOne(s => s.Supplier)
                     .HasForeignKey(f => f.SupplierId)
-                    .IsRequired()
-                    .OnDelete(DeleteBehavior.Restrict);
+                    .OnDelete(DeleteBehavior.SetNull);
 
                 builder
                         .HasMany(a => a.Addresses)
