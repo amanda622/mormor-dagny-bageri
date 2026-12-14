@@ -6,7 +6,7 @@ namespace Infrastructure.Data;
 
 public class RunStoreDbContext(DbContextOptions options) : DbContext(options)
 {
-    public DbSet<Product> Products { get; set; }
+    public DbSet<Ingredient> Products { get; set; }
     public DbSet<Supplier> Suppliers { get; set; }
     public DbSet<Address> Addresses { get; set; }
     public DbSet<AddressType> AddressTypes { get; set; }

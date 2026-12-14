@@ -4,7 +4,7 @@ namespace Core.Interfaces;
 
 public interface IProductRepository
 {
-    Task<IReadOnlyList<Product>> ListAllAsync();
-    Task<Product?> FindByIdAsync(int id);
-    Task<IReadOnlyList<Product>> FindByNameAsync(string searchValue);
+    Task<IReadOnlyList<Ingredient>> ListAllAsync();
+    Task<Ingredient?> FindByIdAsync(int id);
+    Task<IReadOnlyList<Ingredient>> FindByNameAsync(string searchValue);
 }

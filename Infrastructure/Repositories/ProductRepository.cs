@@ -7,17 +7,17 @@ namespace Infrastructure.Repositories;
 
 public class ProductRepository(RunStoreDbContext context) : IProductRepository
 {
-    public async Task<Product?> FindByIdAsync(int id)
+    public async Task<Ingredient?> FindByIdAsync(int id)
     {
         return await context.Products.FindAsync(id);
     }
 
-    public Task<IReadOnlyList<Product>> FindByNameAsync(string searchValue)
+    public Task<IReadOnlyList<Ingredient>> FindByNameAsync(string searchValue)
     {
         throw new NotImplementedException();
     }
 
-    public async Task<IReadOnlyList<Product>> ListAllAsync()
+    public async Task<IReadOnlyList<Ingredient>> ListAllAsync()
     {
         return await context.Products.ToListAsync();
     }

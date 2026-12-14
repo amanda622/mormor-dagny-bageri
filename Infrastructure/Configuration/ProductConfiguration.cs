@@ -4,49 +4,39 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Infrastructure.Configuration;
 
-public class ProductConfiguration : IEntityTypeConfiguration<Product>
+public class ProductConfiguration : IEntityTypeConfiguration<Ingredient>
 {
-    public void Configure(EntityTypeBuilder<Product> builder)
+    public void Configure(EntityTypeBuilder<Ingredient> builder)
     {
-        builder.ToTable("products");
+        builder.ToTable("ingredients");
 
         builder.Property(c => c.Id)
             .HasColumnName("id");
 
-        builder.Property(c => c.Description)
-            .HasColumnName("description")
-            .HasMaxLength(2048)
-            .IsUnicode(false);
-
-        builder.Property(c => c.ImageUrl)
-            .HasColumnName("imageurl")
-            .HasMaxLength(128)
-            .IsUnicode(false);
-
-        builder.Property(c => c.ItemNumber)
-            .HasColumnName("itemnumber")
+        builder.Property(c => c.ArticleNumber)
+            .HasColumnName("articlenumber")
             .HasMaxLength(15)
             .IsUnicode(false)
             .IsRequired();
 
-        builder.HasIndex(c => c.ItemNumber).IsUnique();
+        builder.HasIndex(c => c.ArticleNumber).IsUnique();
 
         builder.Property(c => c.Name)
-            .HasColumnName("productname")
+            .HasColumnName("ingredientname")
             .HasMaxLength(80)
             .IsUnicode(false)
             .IsRequired();
 
-        builder.Property(c => c.Price)
-            .HasColumnName("price")
+        builder.Property(c => c.PricePerKg)
+            .HasColumnName("priceperkg")
             .HasPrecision(18, 2)
             .IsRequired();
 
         builder.Property(c => c.SupplierId).HasColumnName("supplier_id");
 
         builder.ToTable(c => c.HasCheckConstraint(
-            "CK_Product_Price_NonNegative",
-            "price >= 0"
+            "CK_Ingredient_PricePerKg_NonNegative",
+            "priceperkg >= 0"
         ));
     }
 }

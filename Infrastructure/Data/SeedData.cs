@@ -28,7 +28,7 @@ public class SeedData
         if (!context.Products.Any())
         {
             var productData = File.ReadAllText("../Infrastructure/Data/TestData/products.json");
-            var products = JsonSerializer.Deserialize<List<Product>>(productData, jsonOptions);
+            var products = JsonSerializer.Deserialize<List<Ingredient>>(productData, jsonOptions);
 
             if (products is null) return;
 

@@ -21,7 +21,7 @@ public partial class ProductsViewModel : ViewModelBase
     public partial string SearchValue { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial ObservableCollection<Product> Products { get; set; } = [];
+    public partial ObservableCollection<Ingredient> Products { get; set; } = [];
 
     public ProductsViewModel()
     {
@@ -99,7 +99,7 @@ public partial class ProductsViewModel : ViewModelBase
             _mainWindowViewModel!.IsBusy = true;
             if (_productRepo is not null)
             {
-                Products = new ObservableCollection<Product>(await _productRepo.ListAllAsync());
+                Products = new ObservableCollection<Ingredient>(await _productRepo.ListAllAsync());
             }
         }
         catch (Exception ex)

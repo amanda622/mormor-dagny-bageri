@@ -6,6 +6,6 @@ public class Supplier : BaseEntity
     public required string ContactPerson { get; set; }
     public required string Email { get; set; }
     public required string Phone { get; set; }
-    public List<Product> Products { get; set; } = [];
+    public List<Ingredient> Products { get; set; } = [];
     public List<Address> Addresses { get; set; } = [];
 }
