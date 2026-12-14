@@ -40,7 +40,7 @@ public class SupplierConfiguration : IEntityTypeConfiguration<Supplier>
                 builder.HasIndex(n => n.Name).IsUnique();
 
                 builder
-                    .HasMany(c => c.Products)
+                    .HasMany(c => c.Ingredients)
                     .WithOne(s => s.Supplier)
                     .HasForeignKey(f => f.SupplierId)
                     .IsRequired()

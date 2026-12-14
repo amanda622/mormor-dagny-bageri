@@ -2,7 +2,7 @@ using Core.Entities;
 
 namespace Core.Interfaces;
 
-public interface IProductRepository
+public interface IIngredientRepository
 {
     Task<IReadOnlyList<Ingredient>> ListAllAsync();
     Task<Ingredient?> FindByIdAsync(int id);

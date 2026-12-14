@@ -10,7 +10,7 @@ namespace Client.ViewModels;
 
 public partial class ProductsViewModel : ViewModelBase
 {
-    private readonly IProductRepository? _productRepo;
+    private readonly IIngredientRepository? _productRepo;
     private readonly MainWindowViewModel? _mainWindowViewModel;
     private string _productId = string.Empty;
 
@@ -28,7 +28,7 @@ public partial class ProductsViewModel : ViewModelBase
         PageTitle = "Våra produkter";
     }
 
-    public ProductsViewModel(IProductRepository repo, MainWindowViewModel mainWindowViewModel)
+    public ProductsViewModel(IIngredientRepository repo, MainWindowViewModel mainWindowViewModel)
     {
         _mainWindowViewModel = mainWindowViewModel;
         _productRepo = repo;

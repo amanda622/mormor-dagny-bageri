@@ -16,7 +16,7 @@ public static class ServiceCollectionExtensions
         collection.AddSingleton<PageViewFactory>();
         collection.AddTransient<HomeViewModel>();
         collection.AddTransient<ProductsViewModel>();
-        collection.AddScoped<IProductRepository, ProductRepository>();
+        collection.AddScoped<IIngredientRepository, IngredientRepository>();
         collection.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
         collection.AddSingleton<Func<PageViewsEnum, ViewModelBase>>(c => name => name switch

@@ -25,14 +25,14 @@ public class SeedData
             context.SaveChanges();
         }
 
-        if (!context.Products.Any())
+        if (!context.Ingredients.Any())
         {
             var productData = File.ReadAllText("../Infrastructure/Data/TestData/products.json");
             var products = JsonSerializer.Deserialize<List<Ingredient>>(productData, jsonOptions);
 
             if (products is null) return;
 
-            context.Products.AddRange(products);
+            context.Ingredients.AddRange(products);
             context.SaveChanges();
         }
     }

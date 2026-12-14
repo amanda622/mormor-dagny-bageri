@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
-public class ProductRepository(RunStoreDbContext context) : IProductRepository
+public class IngredientRepository(RunStoreDbContext context) : IIngredientRepository
 {
     public async Task<Ingredient?> FindByIdAsync(int id)
     {
-        return await context.Products.FindAsync(id);
+        return await context.Ingredients.FindAsync(id);
     }
 
     public Task<IReadOnlyList<Ingredient>> FindByNameAsync(string searchValue)
@@ -19,6 +19,6 @@ public class ProductRepository(RunStoreDbContext context) : IProductRepository
 
     public async Task<IReadOnlyList<Ingredient>> ListAllAsync()
     {
-        return await context.Products.ToListAsync();
+        return await context.Ingredients.ToListAsync();
     }
 }

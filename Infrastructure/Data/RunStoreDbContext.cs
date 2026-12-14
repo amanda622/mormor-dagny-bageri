@@ -6,7 +6,7 @@ namespace Infrastructure.Data;
 
 public class RunStoreDbContext(DbContextOptions options) : DbContext(options)
 {
-    public DbSet<Ingredient> Products { get; set; }
+    public DbSet<Ingredient> Ingredients { get; set; }
     public DbSet<Supplier> Suppliers { get; set; }
     public DbSet<Address> Addresses { get; set; }
     public DbSet<AddressType> AddressTypes { get; set; }
@@ -15,7 +15,7 @@ public class RunStoreDbContext(DbContextOptions options) : DbContext(options)
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfiguration(new SupplierConfiguration());
-        modelBuilder.ApplyConfiguration(new ProductConfiguration());
+        modelBuilder.ApplyConfiguration(new IngredientConfiguration());
         modelBuilder.ApplyConfiguration(new AddressConfiguration());
         modelBuilder.ApplyConfiguration(new PostalCodeConfiguration());
         modelBuilder.ApplyConfiguration(new CityConfiguration());
