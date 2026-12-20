@@ -1,17 +1,20 @@
 [
     {
-        "name":"Asics"
+        "name": "Kvarngården AB",
+        "contactPerson": "Anna Berg",
+        "email": "anna@kvarngarden.se",
+        "phone": "031-111111"
     },
     {
-        "name":"Nike"
+        "name": "Söta Sverige AB",
+        "contactPerson": "Erik Lund",
+        "email": "erik@sotasverige.se",
+        "phone": "040-222222"
     },
     {
-        "name":"Puma"
-    },
-    {
-        "name":"CLN Athletics"
-    },
-    {
-        "name":"Swix"
+        "name": "Mejeri Norr AB",
+        "contactPerson": "Sara Holm",
+        "email": "sara@mejerinorr.se",
+        "phone": "090-333333"
     }
 ]

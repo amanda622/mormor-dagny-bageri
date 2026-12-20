@@ -27,12 +27,12 @@ public class SeedData
 
         if (!context.Ingredients.Any())
         {
-            var productData = File.ReadAllText("../Infrastructure/Data/TestData/products.json");
-            var products = JsonSerializer.Deserialize<List<Ingredient>>(productData, jsonOptions);
+            var ingredientData = File.ReadAllText("../Infrastructure/Data/TestData/ingredients.json");
+            var ingredients = JsonSerializer.Deserialize<List<Ingredient>>(ingredientData, jsonOptions);
 
-            if (products is null) return;
+            if (ingredients is null) return;
 
-            context.Ingredients.AddRange(products);
+            context.Ingredients.AddRange(ingredients);
             context.SaveChanges();
         }
     }

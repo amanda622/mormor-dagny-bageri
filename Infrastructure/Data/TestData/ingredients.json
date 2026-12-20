@@ -1,0 +1,44 @@
+[
+    {
+        "articleNumber": "KG-100",
+        "name": "Vetemjöl",
+        "pricePerKg": 12.5,
+        "supplierId": 1
+    },
+    {
+        "articleNumber": "KG-101",
+        "name": "Jäst",
+        "pricePerKg": 60.0,
+        "supplierId": 1
+    },
+    {
+        "articleNumber": "SS-200",
+        "name": "Strösocker",
+        "pricePerKg": 15.0,
+        "supplierId": 2
+    },
+    {
+        "articleNumber": "SS-201",
+        "name": "Kanel",
+        "pricePerKg": 180.0,
+        "supplierId": 2
+    },
+    {
+        "articleNumber": "SS-202",
+        "name": "Kardemumma",
+        "pricePerKg": 450.0,
+        "supplierId": 2
+    },
+    {
+        "articleNumber": "MN-300",
+        "name": "Smör",
+        "pricePerKg": 95.0,
+        "supplierId": 3
+    },
+    {
+        "articleNumber": "MN-301",
+        "name": "Mjölk",
+        "pricePerKg": 14.0,
+        "supplierId": 3
+    }
+]
