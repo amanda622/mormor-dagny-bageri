@@ -19,6 +19,6 @@ public class IngredientRepository(BakeryDbContext context) : IIngredientReposito
 
     public async Task<IReadOnlyList<Ingredient>> ListAllAsync()
     {
-        return await context.Ingredients.ToListAsync();
+        return await context.Ingredients.Include(i => i.Supplier).ToListAsync();
     }
 }
