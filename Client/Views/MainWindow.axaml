@@ -30,7 +30,7 @@
                                 <Label Content="Hem" />
                             </StackPanel>
                         </Button>
-                        <Button Command="{Binding GoToProductsCommand}" >
+                        <Button Command="{Binding GoToIngredientsCommand}" >
                             <StackPanel Orientation="Horizontal" Spacing="10">
                                 <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xed60;" />
                                 <Label Content="Produkter" />

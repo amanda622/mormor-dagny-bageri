@@ -3,7 +3,7 @@ namespace Client.Enums;
 public enum PageViewsEnum
 {
     Home,
-    Products,
+    Ingredients,
     AddProduct,
     EditProduct
 }

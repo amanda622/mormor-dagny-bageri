@@ -25,5 +25,5 @@ public partial class MainWindowViewModel : ViewModelBase
     [RelayCommand]
     private void GoToHome() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.Home);
     [RelayCommand]
-    private void GoToProducts() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.Products);
+    private void GoToIngredients() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.Ingredients);
 }
