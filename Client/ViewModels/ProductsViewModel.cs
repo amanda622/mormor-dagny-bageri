@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
-using Core.Entities;
+using Client.DTOs;
+using Client.Extensions;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Core.Interfaces;
+using System.Linq;
 
 namespace Client.ViewModels;
 
@@ -21,7 +23,7 @@ public partial class ProductsViewModel : ViewModelBase
     public partial string SearchValue { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial ObservableCollection<Ingredient> Products { get; set; } = [];
+    public partial ObservableCollection<IngredientListDto> Products { get; set; } = [];
 
     public ProductsViewModel()
     {
@@ -99,7 +101,8 @@ public partial class ProductsViewModel : ViewModelBase
             _mainWindowViewModel!.IsBusy = true;
             if (_productRepo is not null)
             {
-                Products = new ObservableCollection<Ingredient>(await _productRepo.ListAllAsync());
+                var ingredients = await _productRepo.ListAllAsync();
+                Products = new ObservableCollection<IngredientListDto>(ingredients.Select(i => i.MapTo()));
             }
         }
         catch (Exception ex)
