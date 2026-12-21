@@ -5,10 +5,10 @@
              xmlns:vm="using:Client.ViewModels"
              mc:Ignorable="d" d:DesignWidth="1024" d:DesignHeight="768"
              x:Class="Client.Views.ProductsView"
-             x:DataType="vm:ProductsViewModel">
+             x:DataType="vm:IngredientsViewModel">
 
   <Design.DataContext>
-    <vm:ProductsViewModel></vm:ProductsViewModel>
+    <vm:IngredientsViewModel></vm:IngredientsViewModel>
   </Design.DataContext>
 
   <StackPanel>

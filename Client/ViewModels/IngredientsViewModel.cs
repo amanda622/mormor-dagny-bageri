@@ -10,7 +10,7 @@ using System.Linq;
 
 namespace Client.ViewModels;
 
-public partial class ProductsViewModel : ViewModelBase
+public partial class IngredientsViewModel : ViewModelBase
 {
     private readonly IIngredientRepository? _productRepo;
     private readonly MainWindowViewModel? _mainWindowViewModel;
@@ -25,12 +25,12 @@ public partial class ProductsViewModel : ViewModelBase
     [ObservableProperty]
     public partial ObservableCollection<IngredientListDto> Products { get; set; } = [];
 
-    public ProductsViewModel()
+    public IngredientsViewModel()
     {
         PageTitle = "Våra produkter";
     }
 
-    public ProductsViewModel(IIngredientRepository repo, MainWindowViewModel mainWindowViewModel)
+    public IngredientsViewModel(IIngredientRepository repo, MainWindowViewModel mainWindowViewModel)
     {
         _mainWindowViewModel = mainWindowViewModel;
         _productRepo = repo;
