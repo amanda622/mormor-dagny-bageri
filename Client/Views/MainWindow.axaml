@@ -32,13 +32,13 @@
                         </Button>
                         <Button Command="{Binding GoToIngredientsCommand}" >
                             <StackPanel Orientation="Horizontal" Spacing="10">
-                                <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xed60;" />
+                                <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xEC68;" />
                                 <Label Content="Råvaror" />
                             </StackPanel>
                         </Button>
                         <Button Command="{Binding GoToSuppliersCommand}" >
                             <StackPanel Orientation="Horizontal" Spacing="10">
-                                <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xed60;" />
+                                <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xE4B4;" />
                                 <Label Content="Leverantörer" />
                             </StackPanel>
                         </Button>
