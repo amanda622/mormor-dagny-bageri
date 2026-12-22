@@ -21,7 +21,7 @@
                     <StackPanel Grid.Row="0" Spacing="10">
                         <StackPanel Orientation="Horizontal" Spacing="20">
                             <Svg Width="60" Path="/Assets/Images/runstore.svg"></Svg>
-                            <TextBlock VerticalAlignment="Center" Text="RunStore" FontSize="20" Foreground="{DynamicResource ForegroundColor}" />
+                            <TextBlock VerticalAlignment="Center" Text="Mormor Dagnys bageri" FontSize="20" Foreground="{DynamicResource ForegroundColor}" />
                         </StackPanel>
                         <Button Command="{Binding GoToHomeCommand}" >
                             <StackPanel Orientation="Horizontal" Spacing="10
@@ -33,7 +33,7 @@
                         <Button Command="{Binding GoToIngredientsCommand}" >
                             <StackPanel Orientation="Horizontal" Spacing="10">
                                 <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xed60;" />
-                                <Label Content="Produkter" />
+                                <Label Content="Råvaror" />
                             </StackPanel>
                         </Button>
                 </StackPanel>

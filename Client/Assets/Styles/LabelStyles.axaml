@@ -4,8 +4,8 @@
     <Border Padding="20">
       <!-- Add Controls for Previewer Here -->
       <StackPanel>
-        <Label Content="RunStore"/>
-        <Label Classes="form" Content="RunStore"/>
+        <Label Content="Bageri"/>
+        <Label Classes="form" Content="Bageri"/>
       </StackPanel>
 
     </Border>

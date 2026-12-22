@@ -27,7 +27,7 @@ public partial class App : Application
         var collection = new ServiceCollection();
         collection.AddServices();
 
-        // Här ska vi hämta anslutningssträngen och skicka den till RunStoreDbContext
+        // Här ska vi hämta anslutningssträngen och skicka den till BakeryDbContext
         // 1. Skapa en dotnet applicationbuilder instans
         var builder = Host.CreateApplicationBuilder();
         // 2. Lägg till stöd för UserSecrets
@@ -36,7 +36,7 @@ public partial class App : Application
         // 3. Hämta anslutningssträngen😁
         var connectionString = builder.Configuration.GetConnectionString("pgsql");
 
-        // 4. Lägg till vårt RunStoreDbContext som en singleton
+        // 4. Lägg till vårt BakeryDbContext som en singleton
         collection.AddDbContext<BakeryDbContext>(options =>
         {
             options.UseNpgsql(connectionString);

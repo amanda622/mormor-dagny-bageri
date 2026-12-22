@@ -12,9 +12,9 @@ namespace Client.ViewModels;
 
 public partial class IngredientsViewModel : ViewModelBase
 {
-    private readonly IIngredientRepository? _productRepo;
+    private readonly IIngredientRepository? _ingredientRepo;
     private readonly MainWindowViewModel? _mainWindowViewModel;
-    private string _productId = string.Empty;
+    private string _ingredientId = string.Empty;
 
     [ObservableProperty]
     public partial bool ShowDialog { get; set; }
@@ -23,18 +23,18 @@ public partial class IngredientsViewModel : ViewModelBase
     public partial string SearchValue { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial ObservableCollection<IngredientListDto> Products { get; set; } = [];
+    public partial ObservableCollection<IngredientListDto> Ingredients { get; set; } = [];
 
     public IngredientsViewModel()
     {
-        PageTitle = "Våra produkter";
+        PageTitle = "Våra råvaror";
     }
 
     public IngredientsViewModel(IIngredientRepository repo, MainWindowViewModel mainWindowViewModel)
     {
         _mainWindowViewModel = mainWindowViewModel;
-        _productRepo = repo;
-        PageTitle = "Våra produkter";
+        _ingredientRepo = repo;
+        PageTitle = "Våra råvaror";
         Init();
     }
 
@@ -42,7 +42,7 @@ public partial class IngredientsViewModel : ViewModelBase
     private async Task Search()
     {
         Console.WriteLine(SearchValue);
-        await LoadProducts();
+        await LoadIngredients();
     }
 
     [RelayCommand]
@@ -50,7 +50,7 @@ public partial class IngredientsViewModel : ViewModelBase
     {
         try
         {
-            _productId = id;
+            _ingredientId = id;
             _mainWindowViewModel!.IsBusy = true;
             ShowDialog = true;
         }
@@ -78,10 +78,10 @@ public partial class IngredientsViewModel : ViewModelBase
     [RelayCommand]
     private async Task Edit(int id)
     {
-        var product = await _productRepo!.FindByIdAsync(id);
-        if (product is not null)
+        var ingredient = await _ingredientRepo!.FindByIdAsync(id);
+        if (ingredient is not null)
         {
-            Console.WriteLine(product.Name);
+            Console.WriteLine(ingredient.Name);
         }
         else
         {
@@ -91,18 +91,18 @@ public partial class IngredientsViewModel : ViewModelBase
 
     private async void Init()
     {
-        await LoadProducts();
+        await LoadIngredients();
     }
 
-    private async Task LoadProducts()
+    private async Task LoadIngredients()
     {
         try
         {
             _mainWindowViewModel!.IsBusy = true;
-            if (_productRepo is not null)
+            if (_ingredientRepo is not null)
             {
-                var ingredients = await _productRepo.ListAllAsync();
-                Products = new ObservableCollection<IngredientListDto>(ingredients.Select(i => i.MapTo()));
+                var ingredients = await _ingredientRepo.ListAllAsync();
+                Ingredients = new ObservableCollection<IngredientListDto>(ingredients.Select(i => i.MapTo()));
             }
         }
         catch (Exception ex)

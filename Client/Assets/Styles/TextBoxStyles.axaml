@@ -4,7 +4,7 @@
   <Design.PreviewWith>
     <Border Padding="20">
       <StackPanel Spacing="10">
-        <TextBox Text="Sök efter produktnamn"/>
+        <TextBox Text="Sök efter råvara"/>
       </StackPanel>
     </Border>
   </Design.PreviewWith>
