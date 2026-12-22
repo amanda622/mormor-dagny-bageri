@@ -16,6 +16,7 @@ public static class ServiceCollectionExtensions
         collection.AddSingleton<PageViewFactory>();
         collection.AddTransient<HomeViewModel>();
         collection.AddTransient<IngredientsViewModel>();
+        collection.AddTransient<SuppliersViewModel>();
         collection.AddScoped<IIngredientRepository, IngredientRepository>();
         collection.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
@@ -23,6 +24,7 @@ public static class ServiceCollectionExtensions
         {
             PageViewsEnum.Home => c.GetRequiredService<HomeViewModel>(),
             PageViewsEnum.Ingredients => c.GetRequiredService<IngredientsViewModel>(),
+            PageViewsEnum.Suppliers => c.GetRequiredService<SuppliersViewModel>(),
             _ => throw new InvalidOperationException()
         });
     }
