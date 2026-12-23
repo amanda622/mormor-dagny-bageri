@@ -7,6 +7,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Core.Interfaces;
 using Core.Entities;
 using System.Linq;
+using CommunityToolkit.Mvvm.Input;
 
 namespace Client.ViewModels;
 
@@ -17,6 +18,15 @@ public partial class SuppliersViewModel : ViewModelBase
 
     [ObservableProperty]
     public partial ObservableCollection<SupplierListDto> Suppliers { get; set; } = [];
+
+    [ObservableProperty]
+    public partial string Name { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string ContactPerson { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string Email { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string Phone { get; set; } = string.Empty;
 
     public SuppliersViewModel()
     {
@@ -29,6 +39,32 @@ public partial class SuppliersViewModel : ViewModelBase
         _supplierRepo = repo;
         PageTitle = "Våra råvaror";
         Init();
+    }
+
+    [RelayCommand]
+    private async Task Save()
+    {
+        var supplier = new Supplier
+        {
+            Name = Name,
+            ContactPerson = ContactPerson,
+            Email = Email,
+            Phone = Phone
+        };
+
+        _supplierRepo!.Add(supplier);
+        await _supplierRepo.SaveAllAsync();
+
+        Suppliers.Add(supplier.MapTo());
+        ClearForm();
+    }
+
+    private void ClearForm()
+    {
+        Name = string.Empty;
+        ContactPerson = string.Empty;
+        Email = string.Empty;
+        Phone = string.Empty;
     }
 
     private async void Init()
