@@ -7,6 +7,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Core.Interfaces;
 using System.Linq;
+using Core.Entities;
 
 namespace Client.ViewModels;
 
@@ -14,6 +15,8 @@ public partial class IngredientsViewModel : ViewModelBase
 {
     private readonly IIngredientRepository? _ingredientRepo;
     private readonly MainWindowViewModel? _mainWindowViewModel;
+    private readonly IGenericRepository<Ingredient>? _genericIngredientRepo;
+    private readonly IGenericRepository<Supplier>? _supplierRepo;
     private string _ingredientId = string.Empty;
 
     [ObservableProperty]
@@ -24,20 +27,35 @@ public partial class IngredientsViewModel : ViewModelBase
 
     [ObservableProperty]
     public partial ObservableCollection<IngredientListDto> Ingredients { get; set; } = [];
+    [ObservableProperty]
+    public partial string ArticleNumber { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string Name { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string PricePerKg { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial ObservableCollection<SupplierListDto> Suppliers { get; set; } = [];
+    [ObservableProperty]
+    public partial SupplierListDto? SelectedSupplier { get; set; }
 
     public IngredientsViewModel()
     {
         PageTitle = "Våra råvaror";
     }
 
-    public IngredientsViewModel(IIngredientRepository repo, MainWindowViewModel mainWindowViewModel)
+    public IngredientsViewModel(IIngredientRepository repo,
+                                IGenericRepository<Ingredient> genericIngredientRepo,
+                                IGenericRepository<Supplier> supplierRepo,
+                                MainWindowViewModel mainWindowViewModel)
     {
         _mainWindowViewModel = mainWindowViewModel;
         _ingredientRepo = repo;
+        _genericIngredientRepo = genericIngredientRepo;
+        _supplierRepo = supplierRepo;
         PageTitle = "Våra råvaror";
         Init();
     }
-
     [RelayCommand]
     private async Task Search()
     {
@@ -92,6 +110,11 @@ public partial class IngredientsViewModel : ViewModelBase
     private async void Init()
     {
         await LoadIngredients();
+    }
+    private async Task LoadSuppliers()
+    {
+        var suppliers = await _supplierRepo!.ListAllAsync();
+        Suppliers = new ObservableCollection<SupplierListDto>(suppliers.Select(s => s.MapTo()));
     }
 
     private async Task LoadIngredients()
