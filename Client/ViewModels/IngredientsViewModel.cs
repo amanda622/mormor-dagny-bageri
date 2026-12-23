@@ -106,10 +106,33 @@ public partial class IngredientsViewModel : ViewModelBase
             Console.WriteLine("Hittade inget!!!");
         }
     }
+    [RelayCommand]
+    private async Task Save()
+    {
+        var ingredient = new Ingredient
+        {
+            ArticleNumber = ArticleNumber,
+            Name = Name,
+            PricePerKg = decimal.TryParse(PricePerKg, out var price) ? price : 0,
+            SupplierId = SelectedSupplier?.Id
+        };
+        _genericIngredientRepo!.Add(ingredient);
+        await _genericIngredientRepo.SaveAllAsync();
+        await LoadIngredients();
+        ClearForm();
+    }
 
+    private void ClearForm()
+    {
+        ArticleNumber = string.Empty;
+        Name = string.Empty;
+        PricePerKg = string.Empty;
+        SelectedSupplier = null;
+    }
     private async void Init()
     {
         await LoadIngredients();
+        await LoadSuppliers();
     }
     private async Task LoadSuppliers()
     {

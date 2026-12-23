@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:Client.ViewModels"
+             xmlns:dto="using:Client.DTOs"
              mc:Ignorable="d" d:DesignWidth="1024" d:DesignHeight="768"
              x:Class="Client.Views.IngredientsView"
              x:DataType="vm:IngredientsViewModel">
@@ -24,6 +25,28 @@
         <KeyBinding Command="{Binding SearchCommand}" Gesture="Enter" />
       </TextBox.KeyBindings>
     </TextBox>
+
+    <!-- Ny råvara -->
+    <Grid RowSpacing="10" ColumnSpacing="10" ColumnDefinitions="150,300" RowDefinitions="Auto,Auto,Auto,Auto,Auto" Margin="0 20 0 0">
+      <Label Classes="form" Grid.Row="0" HorizontalAlignment="Right" Content="Artikelnr"/>
+      <Label Classes="form" Grid.Row="1" HorizontalAlignment="Right" Content="Namn"/>
+      <Label Classes="form" Grid.Row="2" HorizontalAlignment="Right" Content="Pris/kg"/>
+      <Label Classes="form" Grid.Row="3" HorizontalAlignment="Right" Content="Leverantör"/>
+      <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding ArticleNumber}"/>
+      <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Name}"/>
+      <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding PricePerKg}"/>
+      <ComboBox Grid.Row="3" Grid.Column="1" HorizontalAlignment="Stretch"
+                ItemsSource="{Binding Suppliers}"
+                SelectedItem="{Binding SelectedSupplier}"
+                PlaceholderText="Välj leverantör">
+        <ComboBox.ItemTemplate>
+          <DataTemplate x:DataType="dto:SupplierListDto">
+            <TextBlock Text="{Binding Name}"/>
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+      <Button Grid.Row="4" Grid.Column="1" Classes="form" Content="Spara" Command="{Binding SaveCommand}"/>
+    </Grid>
 
     <Border BorderBrush="White" BorderThickness="0 0 0 1" Padding="0 50 0 5">
       <!-- Rubriker -->
