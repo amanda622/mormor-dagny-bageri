@@ -18,6 +18,7 @@ public partial class IngredientsViewModel : ViewModelBase
     private readonly IGenericRepository<Ingredient>? _genericIngredientRepo;
     private readonly IGenericRepository<Supplier>? _supplierRepo;
     private string _ingredientId = string.Empty;
+    private int? _editingId;
 
     [ObservableProperty]
     public partial bool ShowDialog { get; set; }
@@ -97,37 +98,54 @@ public partial class IngredientsViewModel : ViewModelBase
     private async Task Edit(int id)
     {
         var ingredient = await _ingredientRepo!.FindByIdAsync(id);
-        if (ingredient is not null)
-        {
-            Console.WriteLine(ingredient.Name);
-        }
-        else
-        {
-            Console.WriteLine("Hittade inget!!!");
-        }
+        if (ingredient is null) return;
+
+        _editingId = ingredient.Id;
+        ArticleNumber = ingredient.ArticleNumber;
+        Name = ingredient.Name;
+        PricePerKg = ingredient.PricePerKg.ToString();
+        SelectedSupplier = Suppliers.FirstOrDefault(s => s.Id == ingredient.SupplierId);
     }
+
     [RelayCommand]
     private async Task Save()
     {
-        var ingredient = new Ingredient
+        var price = decimal.TryParse(PricePerKg, out var p) ? p : 0;
+
+        if (_editingId is null)
         {
-            ArticleNumber = ArticleNumber,
-            Name = Name,
-            PricePerKg = decimal.TryParse(PricePerKg, out var price) ? price : 0,
-            SupplierId = SelectedSupplier?.Id
-        };
-        _genericIngredientRepo!.Add(ingredient);
+            var ingredient = new Ingredient
+            {
+                ArticleNumber = ArticleNumber,
+                Name = Name,
+                PricePerKg = price,
+                SupplierId = SelectedSupplier?.Id
+            };
+            _genericIngredientRepo!.Add(ingredient);
+        }
+        else
+        {
+            var ingredient = await _genericIngredientRepo!.FindByIdAsync(_editingId.Value);
+            if (ingredient is null) return;
+
+            ingredient.ArticleNumber = ArticleNumber;
+            ingredient.Name = Name;
+            ingredient.PricePerKg = price;
+            ingredient.SupplierId = SelectedSupplier?.Id;
+            _genericIngredientRepo.Update(ingredient);
+        }
+
         await _genericIngredientRepo.SaveAllAsync();
         await LoadIngredients();
         ClearForm();
     }
-
     private void ClearForm()
     {
         ArticleNumber = string.Empty;
         Name = string.Empty;
         PricePerKg = string.Empty;
         SelectedSupplier = null;
+        _editingId = null;
     }
     private async void Init()
     {
