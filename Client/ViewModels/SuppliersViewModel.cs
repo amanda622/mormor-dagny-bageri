@@ -30,6 +30,8 @@ public partial class SuppliersViewModel : ViewModelBase
     public partial string Email { get; set; } = string.Empty;
     [ObservableProperty]
     public partial string Phone { get; set; } = string.Empty;
+        [ObservableProperty]
+    public partial string ErrorMessage { get; set; } = string.Empty;
 
     public SuppliersViewModel()
     {
@@ -47,6 +49,12 @@ public partial class SuppliersViewModel : ViewModelBase
     [RelayCommand]
     private async Task Save()
     {
+        if (string.IsNullOrWhiteSpace(Name))
+        {
+            ErrorMessage = "Namn måste fyllas i.";
+            return;
+        }
+        ErrorMessage = string.Empty;
         var supplier = new Supplier
         {
             Name = Name,

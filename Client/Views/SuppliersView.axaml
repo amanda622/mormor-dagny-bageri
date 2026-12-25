@@ -25,6 +25,7 @@
       <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding Phone}"/>
       <Button Grid.Row="4" Grid.Column="1" Classes="form" Content="Spara" Command="{Binding SaveCommand}"/>
     </Grid>
+    <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" Margin="160 10 0 0"/>
 
     <Border BorderBrush="White" BorderThickness="0 0 0 1" Padding="0 50 0 5">
       <!-- Rubriker -->

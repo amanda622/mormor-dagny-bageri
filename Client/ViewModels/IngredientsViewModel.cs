@@ -39,6 +39,8 @@ public partial class IngredientsViewModel : ViewModelBase
     public partial ObservableCollection<SupplierListDto> Suppliers { get; set; } = [];
     [ObservableProperty]
     public partial SupplierListDto? SelectedSupplier { get; set; }
+    [ObservableProperty]
+    public partial string ErrorMessage { get; set; } = string.Empty;
 
     public IngredientsViewModel()
     {
@@ -110,8 +112,22 @@ public partial class IngredientsViewModel : ViewModelBase
     [RelayCommand]
     private async Task Save()
     {
-        var price = decimal.TryParse(PricePerKg, out var p) ? p : 0;
-
+        if (string.IsNullOrWhiteSpace(ArticleNumber) || string.IsNullOrWhiteSpace(Name))
+        {
+            ErrorMessage = "Artikelnr och namn måste fyllas i.";
+            return;
+        }
+        if (!decimal.TryParse(PricePerKg, out var price) || price < 0)
+        {
+            ErrorMessage = "Priset måste vara ett tal, t.ex. 12,50.";
+            return;
+        }
+        if (Ingredients.Any(i => i.ArticleNumber == ArticleNumber && i.Id != _editingId))
+        {
+            ErrorMessage = "Artikelnumret finns redan.";
+            return;
+        }
+        ErrorMessage = string.Empty;
         if (_editingId is null)
         {
             var ingredient = new Ingredient
