@@ -15,9 +15,12 @@ public partial class SuppliersViewModel : ViewModelBase
 {
     private readonly IGenericRepository<Supplier>? _supplierRepo;
     private readonly MainWindowViewModel? _mainWindowViewModel;
+    private int? _deletingId;
 
     [ObservableProperty]
     public partial ObservableCollection<SupplierListDto> Suppliers { get; set; } = [];
+    [ObservableProperty]
+    public partial bool ShowDialog { get; set; }
 
     [ObservableProperty]
     public partial string Name { get; set; } = string.Empty;
@@ -65,6 +68,40 @@ public partial class SuppliersViewModel : ViewModelBase
         ContactPerson = string.Empty;
         Email = string.Empty;
         Phone = string.Empty;
+    }
+
+    [RelayCommand]
+    private void Delete(int id)
+    {
+        _deletingId = id;
+        _mainWindowViewModel!.IsBusy = true;
+        ShowDialog = true;
+    }
+
+    [RelayCommand]
+    private async Task Confirm()
+    {
+        if (_deletingId is not null)
+        {
+            var supplier = await _supplierRepo!.FindByIdAsync(_deletingId.Value);
+            if (supplier is not null)
+            {
+                _supplierRepo.Delete(supplier);
+                await _supplierRepo.SaveAllAsync();
+                await LoadSuppliers();
+            }
+        }
+        CloseDialog();
+    }
+
+    [RelayCommand]
+    private void Cancel() => CloseDialog();
+
+    private void CloseDialog()
+    {
+        _deletingId = null;
+        ShowDialog = false;
+        _mainWindowViewModel!.IsBusy = false;
     }
 
     private async void Init()

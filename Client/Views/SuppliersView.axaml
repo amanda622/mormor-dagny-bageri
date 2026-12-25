@@ -13,7 +13,7 @@
 
   <StackPanel>
     <TextBlock Classes="pageTitle" Text="Våra leverantörer"/>
-        <!-- Ny leverantör -->
+    <!-- Ny leverantör -->
     <Grid RowSpacing="10" ColumnSpacing="10" ColumnDefinitions="150,300" RowDefinitions="Auto,Auto,Auto,Auto,Auto" Margin="0 20 0 0">
       <Label Classes="form" Grid.Row="0" HorizontalAlignment="Right" Content="Namn"/>
       <Label Classes="form" Grid.Row="1" HorizontalAlignment="Right" Content="Kontaktperson"/>
@@ -28,7 +28,7 @@
 
     <Border BorderBrush="White" BorderThickness="0 0 0 1" Padding="0 50 0 5">
       <!-- Rubriker -->
-      <Grid ColumnDefinitions="200,220,*,200">
+      <Grid ColumnDefinitions="200,220,300,160,*,75">
         <Label Grid.Column="0" Content="Name" />
         <Label Grid.Column="1" Content="Kontaktperson"/>
         <Label Grid.Column="2" Content="E-post" />
@@ -39,16 +39,31 @@
       <ItemsControl ItemsSource="{Binding Suppliers}" Margin="0 10 0 0">
         <ItemsControl.ItemTemplate>
           <DataTemplate>
-            <Grid ColumnDefinitions="200,220,*,200">
+            <Grid ColumnDefinitions="200,220,300,160,*,75">
               <Label Grid.Column="0" Content="{Binding Name}" />
               <Label Grid.Column="1" Content="{Binding ContactPerson}" />
               <Label Grid.Column="2" Content="{Binding Email}" />
               <Label Grid.Column="3" Content="{Binding Phone}" HorizontalAlignment="Right" />
+              <Button Grid.Column="5" Classes="icon-delete" HorizontalAlignment="Center"
+                      Command="{Binding $parent[UserControl].DataContext.DeleteCommand}"
+                      CommandParameter="{Binding Id}" />
             </Grid>
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
     </ScrollViewer>
+
+    <Popup IsOpen="{Binding ShowDialog}" Placement="Center">
+      <Border Padding="30" Background="{DynamicResource WarningPopUpGradient}" BorderBrush="White" BorderThickness="2" CornerRadius="30">
+        <StackPanel Spacing="20">
+          <TextBlock Padding="20" Text="Är du säker på att du vill ta bort leverantören?" Foreground="White" FontSize="30" />
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20">
+            <Button Classes="warning" Command="{Binding ConfirmCommand}">Ja</Button>
+            <Button Classes="warning" Command="{Binding CancelCommand}">Nej</Button>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Popup>
 
   </StackPanel>
 </UserControl>
