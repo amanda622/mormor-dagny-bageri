@@ -20,8 +20,7 @@
                 <Grid RowDefinitions="*,Auto">
                     <StackPanel Grid.Row="0" Spacing="10">
                         <StackPanel Orientation="Horizontal" Spacing="20">
-                            <Svg Width="60" Path="/Assets/Images/runstore.svg"></Svg>
-                            <TextBlock VerticalAlignment="Center" Text="Mormor Dagnys bageri" FontSize="20" Foreground="{DynamicResource ForegroundColor}" />
+                            <Label FontFamily="{DynamicResource IconFont}" Content="&#xED8E;" FontSize="40" VerticalAlignment="Center" />                            <TextBlock VerticalAlignment="Center" Text="Mormor Dagnys bageri" FontSize="20" Foreground="{DynamicResource ForegroundColor}" />
                         </StackPanel>
                         <Button Command="{Binding GoToHomeCommand}" >
                             <StackPanel Orientation="Horizontal" Spacing="10
