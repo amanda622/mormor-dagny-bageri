@@ -42,10 +42,7 @@ public partial class IngredientsViewModel : ViewModelBase
     [ObservableProperty]
     public partial string ErrorMessage { get; set; } = string.Empty;
 
-    public IngredientsViewModel()
-    {
-        PageTitle = "Våra råvaror";
-    }
+    public IngredientsViewModel() { }
 
     public IngredientsViewModel(IIngredientRepository repo,
                                 IGenericRepository<Ingredient> genericIngredientRepo,
@@ -56,9 +53,9 @@ public partial class IngredientsViewModel : ViewModelBase
         _ingredientRepo = repo;
         _genericIngredientRepo = genericIngredientRepo;
         _supplierRepo = supplierRepo;
-        PageTitle = "Våra råvaror";
         Init();
     }
+
     [RelayCommand]
     private async Task Search()
     {
@@ -99,7 +96,7 @@ public partial class IngredientsViewModel : ViewModelBase
         ShowDialog = false;
         _mainWindowViewModel!.IsBusy = false;
     }
-    
+
     [RelayCommand]
     private async Task Edit(int id)
     {

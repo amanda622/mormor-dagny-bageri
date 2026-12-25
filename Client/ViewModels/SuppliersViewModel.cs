@@ -33,16 +33,12 @@ public partial class SuppliersViewModel : ViewModelBase
         [ObservableProperty]
     public partial string ErrorMessage { get; set; } = string.Empty;
 
-    public SuppliersViewModel()
-    {
-        PageTitle = "Våra råvaror";
-    }
+    public SuppliersViewModel(){}
 
     public SuppliersViewModel(IGenericRepository<Supplier> repo, MainWindowViewModel mainWindowViewModel)
     {
         _mainWindowViewModel = mainWindowViewModel;
         _supplierRepo = repo;
-        PageTitle = "Våra råvaror";
         Init();
     }
 
