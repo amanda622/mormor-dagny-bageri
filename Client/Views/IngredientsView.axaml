@@ -70,8 +70,9 @@
               <Label Grid.Column="2" Content="{Binding Name}" />
               <Label Grid.Column="3" Content="{Binding PricePerKg}" HorizontalAlignment="Right" />
               <Button Grid.Column="4" Classes="icon-edit" Command="{Binding $parent[UserControl].DataContext.EditCommand}" CommandParameter="{Binding Id}" HorizontalAlignment="Center" />
-              <Button Grid.Column="5" Classes="icon-delete" HorizontalAlignment="Center" />
-            </Grid>
+              <Button Grid.Column="5" Classes="icon-delete" HorizontalAlignment="Center"
+                      Command="{Binding $parent[UserControl].DataContext.DeleteCommand}"
+                      CommandParameter="{Binding Id}" />            </Grid>
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>

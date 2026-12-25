@@ -17,7 +17,7 @@ public partial class IngredientsViewModel : ViewModelBase
     private readonly MainWindowViewModel? _mainWindowViewModel;
     private readonly IGenericRepository<Ingredient>? _genericIngredientRepo;
     private readonly IGenericRepository<Supplier>? _supplierRepo;
-    private string _ingredientId = string.Empty;
+    private int? _deletingId;
     private int? _editingId;
 
     [ObservableProperty]
@@ -67,35 +67,39 @@ public partial class IngredientsViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private async Task Delete(string id)
+    private void Delete(int id)
     {
-        try
-        {
-            _ingredientId = id;
-            _mainWindowViewModel!.IsBusy = true;
-            ShowDialog = true;
-        }
-        catch (Exception ex)
-        {
-            Console.Write(ex.Message);
-        }
+        _deletingId = id;
+        _mainWindowViewModel!.IsBusy = true;
+        ShowDialog = true;
     }
 
     [RelayCommand]
     private async Task Confirm()
     {
-        ShowDialog = false;
-        _mainWindowViewModel!.IsBusy = false;
+        if (_deletingId is not null)
+        {
+            var ingredient = await _genericIngredientRepo!.FindByIdAsync(_deletingId.Value);
+            if (ingredient is not null)
+            {
+                _genericIngredientRepo.Delete(ingredient);
+                await _genericIngredientRepo.SaveAllAsync();
+                await LoadIngredients();
+            }
+        }
+        CloseDialog();
     }
 
     [RelayCommand]
-    private void Cancel()
+    private void Cancel() => CloseDialog();
+
+    private void CloseDialog()
     {
-        Console.WriteLine("Jasååå, du ångrar dig, fegis!");
+        _deletingId = null;
         ShowDialog = false;
         _mainWindowViewModel!.IsBusy = false;
     }
-
+    
     [RelayCommand]
     private async Task Edit(int id)
     {
