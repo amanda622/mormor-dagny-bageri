@@ -44,7 +44,7 @@
               <Label Grid.Column="0" Content="{Binding Name}" />
               <Label Grid.Column="1" Content="{Binding ContactPerson}" />
               <Label Grid.Column="2" Content="{Binding Email}" />
-              <Label Grid.Column="3" Content="{Binding Phone}" HorizontalAlignment="Right" />
+              <Label Grid.Column="3" Content="{Binding Phone}" HorizontalAlignment="Left" />
               <Button Grid.Column="5" Classes="icon-delete" HorizontalAlignment="Center"
                       Command="{Binding $parent[UserControl].DataContext.DeleteCommand}"
                       CommandParameter="{Binding Id}" />
