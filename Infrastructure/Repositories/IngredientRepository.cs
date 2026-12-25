@@ -11,12 +11,6 @@ public class IngredientRepository(BakeryDbContext context) : IIngredientReposito
     {
         return await context.Ingredients.FindAsync(id);
     }
-
-    public Task<IReadOnlyList<Ingredient>> FindByNameAsync(string searchValue)
-    {
-        throw new NotImplementedException();
-    }
-
     public async Task<IReadOnlyList<Ingredient>> ListAllAsync()
     {
         return await context.Ingredients.Include(i => i.Supplier).ToListAsync();

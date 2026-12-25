@@ -24,9 +24,6 @@ public partial class IngredientsViewModel : ViewModelBase
     public partial bool ShowDialog { get; set; }
 
     [ObservableProperty]
-    public partial string SearchValue { get; set; } = string.Empty;
-
-    [ObservableProperty]
     public partial ObservableCollection<IngredientListDto> Ingredients { get; set; } = [];
     [ObservableProperty]
     public partial string ArticleNumber { get; set; } = string.Empty;
@@ -54,13 +51,6 @@ public partial class IngredientsViewModel : ViewModelBase
         _genericIngredientRepo = genericIngredientRepo;
         _supplierRepo = supplierRepo;
         Init();
-    }
-
-    [RelayCommand]
-    private async Task Search()
-    {
-        Console.WriteLine(SearchValue);
-        await LoadIngredients();
     }
 
     [RelayCommand]

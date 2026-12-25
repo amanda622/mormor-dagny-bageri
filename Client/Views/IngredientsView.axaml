@@ -14,17 +14,6 @@
 
   <StackPanel>
     <TextBlock Classes="pageTitle" Text="Våra råvaror"/>
-    <TextBox Text="{Binding SearchValue}"
-             PlaceholderText="Sök efter råvara"
-             HorizontalAlignment="Left"
-             Width="600"
-             Padding="10"
-             FontSize="20"
-             FontWeight="SemiBold">
-      <TextBox.KeyBindings>
-        <KeyBinding Command="{Binding SearchCommand}" Gesture="Enter" />
-      </TextBox.KeyBindings>
-    </TextBox>
 
     <!-- Ny råvara -->
     <Grid RowSpacing="10" ColumnSpacing="10" ColumnDefinitions="150,300" RowDefinitions="Auto,Auto,Auto,Auto,Auto" Margin="0 20 0 0">
